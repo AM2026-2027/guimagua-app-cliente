@@ -1,4 +1,126 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
     <string name="app_name">Guimágua</string>
-    <string name="home_placeholder">Em breve: as suas piscinas e os valores da água em tempo real.</string>
+    <string name="brand_subtitle">PISCINAS &amp; SPA</string>
+
+    <!-- Header -->
+    <string name="header_notifications_cd">Alertas da água</string>
+    <string name="header_notifications_alert_cd">Tem alertas na água da piscina</string>
+    <string name="header_profile_cd">Abrir perfil</string>
+    <string name="header_alert_none">Sem alertas de momento.</string>
+    <string name="header_alert_out_of_range">Atenção: há parâmetros da água fora dos limites recomendados.</string>
+    <string name="header_alert_warning">A temperatura da água está fora do intervalo de conforto.</string>
+    <string name="header_alert_stale">Os valores da água têm mais de 30 minutos e podem estar desatualizados.</string>
+
+    <!-- Navegação inferior -->
+    <string name="tab_home">Início</string>
+    <string name="tab_services">Serviços</string>
+    <string name="tab_pools">Piscinas</string>
+    <string name="tab_profile">Perfil</string>
+    <string name="services_placeholder">Em breve: pedidos de assistência e histórico de visitas.</string>
+    <string name="pools_placeholder">Em breve: detalhes e equipamentos das suas piscinas.</string>
+
+    <!-- Perfil & Definições -->
+    <string name="profile_kicker">CONTA</string>
+    <string name="profile_title">Perfil &amp; Definições</string>
+    <string name="profile_edit_cd">Editar dados pessoais e de faturação</string>
+    <string name="profile_edit_action">Editar</string>
+    <string name="profile_signed_out_message">Inicie sessão para ver e editar os seus dados.</string>
+    <string name="profile_load_error">Não foi possível carregar os dados do perfil.</string>
+    <string name="profile_section_pools">As suas piscinas</string>
+    <string name="profile_no_pools">Sem piscinas ativas associadas.</string>
+    <string name="profile_section_billing">Dados de faturação</string>
+    <string name="profile_field_address">Morada de faturação</string>
+    <string name="profile_field_nif">NIF</string>
+    <string name="profile_value_not_defined">Não definido</string>
+    <string name="profile_section_support">Apoio</string>
+    <string name="profile_support_title">Apoio ao cliente Guimágua</string>
+    <string name="profile_support_phone">+351 253 000 000</string>
+    <string name="profile_support_call_cd">Ligar para o apoio Guimágua</string>
+    <string name="profile_sign_out">Terminar sessão</string>
+    <string name="profile_app_version">Guimágua Piscinas &amp; Spa • Versão %1$s</string>
+
+    <!-- Folha de edição de dados -->
+    <string name="profile_edit_sheet_title">Editar dados pessoais</string>
+    <string name="profile_input_name">Nome completo</string>
+    <string name="profile_input_phone">Telefone</string>
+    <string name="profile_input_address">Morada de faturação</string>
+    <string name="profile_input_nif">NIF (opcional)</string>
+    <string name="profile_save_button">Guardar alterações</string>
+    <string name="profile_cancel_button">Cancelar</string>
+    <string name="profile_save_error">Não foi possível guardar as alterações. Tente novamente.</string>
+    <string name="profile_save_success">Dados atualizados com sucesso.</string>
+    <string name="profile_error_name_length">Indique um nome entre 3 e 100 caracteres.</string>
+    <string name="profile_error_phone_invalid">Indique um número de telefone válido (9 dígitos, +351 opcional).</string>
+    <string name="profile_error_address_required">Indique a morada de faturação.</string>
+    <string name="profile_error_nif_invalid">O NIF deve ter exatamente 9 dígitos.</string>
+
+    <!-- Dashboard (Início) -->
+    <string name="dashboard_signed_out_title">Inicie sessão</string>
+    <string name="dashboard_signed_out_message">Inicie sessão para ver as suas piscinas e os valores da água.</string>
+    <string name="dashboard_no_client_message">A sua conta ainda não está associada a nenhuma ficha de cliente.</string>
+    <string name="dashboard_no_pools_title">Sem piscinas registadas</string>
+    <string name="dashboard_no_pools_message">Ainda não existem piscinas ativas associadas à sua conta.</string>
+    <string name="dashboard_load_error">Não foi possível carregar os dados da piscina.</string>
+    <string name="dashboard_retry">Tentar novamente</string>
+    <string name="dashboard_refresh_cd">Atualizar valores</string>
+
+    <!-- Seletor de piscina -->
+    <string name="pool_default_name">Piscina principal</string>
+    <string name="pool_selector_cd">Escolher piscina</string>
+
+    <!-- Cartão principal da qualidade da água -->
+    <string name="water_quality_label">QUALIDADE DA ÁGUA</string>
+    <string name="water_temperature_label">Água</string>
+    <string name="water_temperature_value">%1$.1f °C</string>
+    <string name="water_temperature_missing">-- °C</string>
+
+    <string name="water_badge_good">Própria para banho</string>
+    <string name="water_title_good">Excelente</string>
+    <string name="water_subtitle_good">Os valores da água estão equilibrados.</string>
+
+    <string name="water_badge_warning">Atenção</string>
+    <string name="water_title_warning">Temperatura fora do ideal</string>
+    <string name="water_subtitle_warning">O pH e o cloro estão equilibrados, mas a temperatura desviou-se.</string>
+
+    <string name="water_badge_out_of_range">Fora dos limites</string>
+    <string name="water_title_out_of_range">Requer atenção</string>
+    <string name="water_subtitle_out_of_range">Há valores fora do intervalo recomendado.</string>
+
+    <string name="water_badge_stale">Desatualizada</string>
+    <string name="water_title_stale">Sem leitura recente</string>
+    <string name="water_subtitle_stale">Os últimos valores têm mais de 30 minutos.</string>
+
+    <string name="water_badge_no_data">Sem leituras</string>
+    <string name="water_title_no_data">A aguardar dados</string>
+    <string name="water_subtitle_no_data">Ainda não existem leituras registadas para esta piscina.</string>
+
+    <string name="telemetry_updated_just_now">Atualizado agora</string>
+    <string name="telemetry_updated_minutes_ago">Há %1$d min</string>
+    <string name="telemetry_updated_hours_ago">Há %1$d h</string>
+    <string name="telemetry_stale_banner">Valores desatualizados (mais de 30 minutos desde a última leitura).</string>
+
+    <!-- Parâmetros da água -->
+    <string name="section_water_values">Valores da água</string>
+    <string name="metric_ph_label">pH</string>
+    <string name="metric_chlorine_label">Cloro livre</string>
+    <string name="metric_salinity_label">Sal</string>
+    <string name="metric_unit_ppm">ppm</string>
+    <string name="metric_unit_gl">g/L</string>
+    <string name="metric_value_missing">--</string>
+    <string name="metric_target_range">Ideal: %1$.1f – %2$.1f</string>
+    <string name="metric_target_range_ppm">Ideal: %1$.1f – %2$.1f ppm</string>
+    <string name="metric_salinity_hint">Piscina de tratamento a sal</string>
+
+    <string name="param_status_ideal">Ideal</string>
+    <string name="param_status_low">Baixo</string>
+    <string name="param_status_high">Alto</string>
+    <string name="param_status_unknown">Sem dados</string>
+
+    <!-- Próxima visita -->
+    <string name="section_next_visit">Próxima visita</string>
+    <string name="visit_status_scheduled">Agendada</string>
+    <string name="visit_default_service">Manutenção agendada</string>
+    <string name="visit_date_at_time">%1$s às %2$s</string>
+    <string name="visit_technician_label">Técnico: %1$s</string>
+    <string name="visit_none_message">Não tem nenhuma visita agendada de momento.</string>
 </resources>
