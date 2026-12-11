@@ -9,8 +9,18 @@ import pt.guimagua.cliente.data.model.HistoryPage
 import pt.guimagua.cliente.data.model.Pool
 import pt.guimagua.cliente.data.model.Service
 import pt.guimagua.cliente.data.model.ServiceType
+import java.util.Calendar
+import java.util.TimeZone
 
 class FakeServicosRepository : ServicosRepository {
+
+    private val fixedTimestamp: Long by lazy {
+        // Timestamp fixo para garantir estabilidade nos testes (ex: hoje às 10:30 em Europe/Lisbon)
+        val cal = Calendar.getInstance(TimeZone.getTimeZone("Europe/Lisbon")).apply {
+            set(2024, Calendar.MAY, 10, 10, 30, 0)
+        }
+        cal.timeInMillis
+    }
 
     private val _activeAppointment = MutableStateFlow<Appointment?>(
         Appointment(
@@ -18,8 +28,8 @@ class FakeServicosRepository : ServicosRepository {
             poolId = "pool-principal",
             techId = "tech-01",
             serviceId = "serv-01",
-            date = System.currentTimeMillis() + 3600_000,
-            checkinTimestamp = System.currentTimeMillis() - 1800_000,
+            date = fixedTimestamp,
+            checkinTimestamp = fixedTimestamp - 1800_000,
             status = AppointmentStatus.IN_PROGRESS,
             checklistResults = mapOf(
                 "Análise laboratorial fotométrica no local" to true,
@@ -29,7 +39,7 @@ class FakeServicosRepository : ServicosRepository {
             ),
             notes = "Manutenção Preventiva Quinzena + Calibração de Sonda pH",
             anomalyReported = false,
-            photoPaths = listOf("tickets/ticket-01/photo1.jpg"),
+            photoPaths = emptyList(),
             reportPdfPath = "appointments/OS-2024-118/report.pdf"
         )
     )
@@ -72,7 +82,7 @@ class FakeServicosRepository : ServicosRepository {
                 checkinTimestamp = 1715330400000L,
                 status = AppointmentStatus.COMPLETED,
                 checklistResults = emptyMap(),
-                notes = "Água 100% Equilibrada",
+                notes = "Manutenção Quinzenal",
                 anomalyReported = false,
                 photoPaths = emptyList(),
                 reportPdfPath = "appointments/OS-2024-110/report.pdf"
@@ -86,7 +96,7 @@ class FakeServicosRepository : ServicosRepository {
                 checkinTimestamp = 1713951600000L,
                 status = AppointmentStatus.COMPLETED,
                 checklistResults = emptyMap(),
-                notes = "Substituição do meio filtrante AFM",
+                notes = "Tratamento de Choque e Areia Vidrada",
                 anomalyReported = false,
                 photoPaths = emptyList(),
                 reportPdfPath = "appointments/OS-2024-095/report.pdf"
@@ -100,7 +110,7 @@ class FakeServicosRepository : ServicosRepository {
                 checkinTimestamp = 1710457200000L,
                 status = AppointmentStatus.COMPLETED,
                 checklistResults = emptyMap(),
-                notes = "Peça Original Zodiac • Garantia 3 Anos",
+                notes = "Substituição Célula de Sal",
                 anomalyReported = false,
                 photoPaths = emptyList(),
                 reportPdfPath = "appointments/OS-2024-080/report.pdf"

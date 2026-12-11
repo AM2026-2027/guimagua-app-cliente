@@ -91,7 +91,7 @@ fun HistoryItemCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
-            // Botão "Ver Laudo (PDF)" só aparece se report_pdf_path != null
+            // Botão "Ver Laudo (PDF)" só aparece se report_pdf_path != null (sem ícone incorreto)
             if (reportPdfPath != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 OutlinedButton(
@@ -101,13 +101,6 @@ fun HistoryItemCard(
                         .height(48.dp),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.CheckCircle,
-                        contentDescription = null,
-                        modifier = Modifier.size(18.dp),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = "Ver Laudo (PDF)",
                         fontWeight = FontWeight.Medium,
