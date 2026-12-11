@@ -17,6 +17,8 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
+        buildConfigField("String", "COMPANY_PHONE", "\"\"")
+        buildConfigField("String", "EMERGENCY_PHONE", "\"\"")
     }
 
     compileOptions {
@@ -25,6 +27,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     lint {
         // O CI falha com erros de lint; os avisos ficam no relatório.
@@ -41,6 +44,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation("androidx.compose.material:material-icons-core")
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)

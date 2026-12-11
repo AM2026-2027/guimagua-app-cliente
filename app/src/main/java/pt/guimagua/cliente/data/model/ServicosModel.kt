@@ -8,6 +8,7 @@ enum class AppointmentStatus(val value: String) {
 
     companion object {
         fun fromValue(value: String): AppointmentStatus {
+            // TODO: Tratar valores desconhecidos sem fallback silencioso conforme instrução da equipa
             return entries.find { it.value == value } ?: SCHEDULED
         }
     }
@@ -20,6 +21,7 @@ enum class ServiceType(val value: String) {
 
     companion object {
         fun fromValue(value: String): ServiceType {
+            // TODO: Tratar valores desconhecidos sem fallback silencioso conforme instrução da equipa
             return entries.find { it.value == value } ?: MAINTENANCE
         }
     }
@@ -33,7 +35,7 @@ data class Appointment(
     val date: Long, // Epoch millis (convertido para Timestamp no Firestore real)
     val checkinTimestamp: Long?,
     val status: AppointmentStatus,
-    val checklistResults: Map<String, Boolean>,
+    val checklistResults: Map<String, Boolean>, // Suposição: Map<String, Boolean> por confirmar com a equipa Android
     val notes: String,
     val anomalyReported: Boolean,
     val photoPaths: List<String>,
@@ -52,12 +54,6 @@ data class Pool(
     val id: String,
     val localAddress: String,
     val treatmentType: String
-)
-
-data class User(
-    val id: String,
-    val name: String,
-    val specialties: List<String>
 )
 
 data class HistoryPage(
