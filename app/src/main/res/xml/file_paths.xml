@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastas temporárias partilhadas: fotografias dos pedidos (câmara) e PDF dos relatórios (partilha). -->
+<paths>
+    <cache-path name="request_photos" path="request_photos/" />
+    <cache-path name="reports" path="reports/" />
+</paths>
