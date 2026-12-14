@@ -1,8 +1,8 @@
 # guimagua-app-cliente
 
-App Android dos clientes da Guimágua: conta, piscinas e valores da água em tempo real.
+App Android dos clientes da Guimágua: conta ligada à ficha do cliente, estado da água em tempo real com alertas, próxima visita, pedidos à Guimágua (avaria, orçamento, visita técnica) e relatórios das visitas em PDF.
 
-As regras de engenharia estão no [`AGENTS.md`](AGENTS.md); a documentação do projeto está no repositório [`guimagua-web-backoffice`](https://github.com/AM2026-2027/guimagua-web-backoffice) (pasta `docs/`).
+As regras de engenharia estão no [`AGENTS.md`](AGENTS.md); a documentação do projeto está no repositório [`guimagua-web-backoffice`](https://github.com/AM2026-2027/guimagua-web-backoffice) (pasta `docs/`). Desta app: [`docs/05-app-cliente/`](https://github.com/AM2026-2027/guimagua-web-backoffice/tree/main/docs/05-app-cliente) (ecrãs, regras, dados, testes), o [manual do cliente](https://github.com/AM2026-2027/guimagua-web-backoffice/blob/main/docs/10-manuais/cliente.md) e o [guião do teste final](https://github.com/AM2026-2027/guimagua-web-backoffice/blob/main/docs/09-testes/teste-final.md).
 
 ## Arrancar
 
