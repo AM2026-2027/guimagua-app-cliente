@@ -4,17 +4,21 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+import pt.guimagua.cliente.data.media.FirebasePhotoStorage
 import pt.guimagua.cliente.data.repository.FirestorePoolRepository
 import pt.guimagua.cliente.data.repository.FirestoreSettingsRepository
 import pt.guimagua.cliente.data.repository.FirestoreTelemetryRepository
+import pt.guimagua.cliente.data.repository.FirestoreTicketRepository
 import pt.guimagua.cliente.data.repository.FirestoreVisitRepository
+import pt.guimagua.cliente.domain.repository.PhotoStorage
 import pt.guimagua.cliente.domain.repository.PoolRepository
 import pt.guimagua.cliente.domain.repository.SettingsRepository
 import pt.guimagua.cliente.domain.repository.TelemetryRepository
+import pt.guimagua.cliente.domain.repository.TicketRepository
 import pt.guimagua.cliente.domain.repository.VisitRepository
-import javax.inject.Singleton
 
-/** Liga os repositórios das piscinas, da telemetria, dos limiares e das visitas às implementações Firestore. */
+/** Liga os repositórios das piscinas, da telemetria, dos limiares, das visitas e dos pedidos às implementações Firebase. */
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class RepositoryModule {
@@ -34,4 +38,12 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindVisitRepository(impl: FirestoreVisitRepository): VisitRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTicketRepository(impl: FirestoreTicketRepository): TicketRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPhotoStorage(impl: FirebasePhotoStorage): PhotoStorage
 }

@@ -1,5 +1,6 @@
 package pt.guimagua.cliente.ui.pools
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
@@ -29,6 +32,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import java.time.Duration
+import java.time.Instant
 import kotlinx.coroutines.delay
 import pt.guimagua.cliente.R
 import pt.guimagua.cliente.domain.model.Pool
@@ -38,8 +43,6 @@ import pt.guimagua.cliente.domain.telemetry.WaterState
 import pt.guimagua.cliente.ui.auth.messageRes
 import pt.guimagua.cliente.ui.components.FormErrorMessage
 import pt.guimagua.cliente.ui.theme.GuimaguaTheme
-import java.time.Duration
-import java.time.Instant
 
 private const val CLOCK_TICK_MS = 60_000L
 
@@ -47,6 +50,7 @@ private const val CLOCK_TICK_MS = 60_000L
 @Composable
 fun PoolsRoute(
     viewModel: PoolsViewModel,
+    onRequestAssistance: (poolId: String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -63,6 +67,7 @@ fun PoolsRoute(
         now = now,
         onSelectPool = viewModel::onSelectPool,
         onRetry = viewModel::onRetry,
+        onRequestAssistance = { onRequestAssistance(uiState.selectedPoolId) },
         modifier = modifier,
     )
 }
@@ -74,6 +79,7 @@ fun PoolsScreen(
     now: Instant,
     onSelectPool: (String) -> Unit,
     onRetry: () -> Unit,
+    onRequestAssistance: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -94,7 +100,10 @@ fun PoolsScreen(
                 }
             }
             uiState.pools.isEmpty() -> EmptyPools()
-            else -> PoolContent(uiState = uiState, now = now, onSelectPool = onSelectPool, onRetry = onRetry)
+            else -> {
+                PoolContent(uiState = uiState, now = now, onSelectPool = onSelectPool, onRetry = onRetry)
+                AssistanceCard(onRequestAssistance)
+            }
         }
     }
 }
@@ -162,6 +171,42 @@ private fun PoolContent(uiState: PoolsUiState, now: Instant, onSelectPool: (Stri
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         else -> WaterSection(water)
+    }
+}
+
+/** Atalho para "Novo pedido" (protótipo `pedido-avaria-orcamento`): abre o separador Serviços com o formulário. */
+@Composable
+private fun AssistanceCard(onRequestAssistance: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                text = stringResource(R.string.assistance_kicker),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(
+                text = stringResource(R.string.assistance_title),
+                modifier = Modifier.semantics { heading() },
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(R.string.assistance_text),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(
+                onClick = onRequestAssistance,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.assistance_action))
+            }
+        }
     }
 }
 
@@ -240,6 +285,7 @@ private fun PoolsScreenPreview() {
                 now = now,
                 onSelectPool = {},
                 onRetry = {},
+                onRequestAssistance = {},
             )
         }
     }
