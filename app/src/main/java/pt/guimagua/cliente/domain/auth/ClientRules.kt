@@ -34,6 +34,21 @@ object ClientRules {
     private val COMBINING_MARKS = Regex("\\p{Mn}+")
 
     /** O backoffice guarda o email em minúsculas; a conta usa o mesmo formato para a ligação à ficha. */
+    /**
+     * Iniciais para o avatar: primeira letra do primeiro e do último nome, ignorando títulos abreviados
+     * ("Dr. Manuel Antunes" dá "MA"). Vem do PR #9 da App Cliente.
+     */
+    fun initials(name: String): String {
+        val words = name.trim()
+            .split(WHITESPACE)
+            .filter { it.isNotEmpty() && !it.endsWith(".") && it.first().isLetter() }
+        return when (words.size) {
+            0 -> ""
+            1 -> words.first().take(1).uppercase()
+            else -> (words.first().take(1) + words.last().take(1)).uppercase()
+        }
+    }
+
     fun normalizeEmail(value: String): String = value.trim().lowercase()
 
     /** Remove espaços (telefone, NIF). */

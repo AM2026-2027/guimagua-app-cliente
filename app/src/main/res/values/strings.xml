@@ -50,6 +50,33 @@
     <string name="field_nif">NIF (opcional)</string>
     <string name="profile_submit">Guardar e continuar</string>
 
+    <!-- Ecrã principal: cabeçalho e separadores (vindos do PR #9) -->
+    <string name="brand_subtitle">Área de cliente</string>
+    <string name="header_notifications_cd">Alertas da água</string>
+    <string name="header_notifications_alert_cd">Tem alertas na água da piscina</string>
+    <string name="header_profile_cd">Abrir perfil</string>
+    <string name="tab_home">Início</string>
+    <string name="tab_services">Serviços</string>
+    <string name="tab_pools">Piscinas</string>
+    <string name="tab_profile">Perfil</string>
+    <string name="services_placeholder">Em breve: pedidos de assistência e avarias.</string>
+    <string name="pools_placeholder">Em breve: relatórios e histórico das suas piscinas.</string>
+
+    <!-- Perfil & Definições -->
+    <string name="profile_kicker">CONTA</string>
+    <string name="settings_title">Perfil &amp; Definições</string>
+    <string name="profile_edit_action">Editar</string>
+    <string name="profile_section_pools">As suas piscinas</string>
+    <string name="profile_no_pools">Sem piscinas ativas associadas.</string>
+    <string name="profile_section_billing">Dados pessoais e de faturação</string>
+    <string name="profile_field_nif">NIF</string>
+    <string name="profile_value_not_defined">Não definido</string>
+    <string name="profile_app_version">Guimágua · Versão %1$s</string>
+    <string name="profile_edit_sheet_title">Editar dados pessoais e de faturação</string>
+    <string name="profile_save_button">Guardar alterações</string>
+    <string name="profile_cancel_button">Cancelar</string>
+    <string name="profile_save_success">Dados atualizados.</string>
+
     <!-- A minha piscina (RF-CLI01) -->
     <string name="home_greeting">Olá, %1$s</string>
     <string name="home_greeting_no_name">Olá</string>

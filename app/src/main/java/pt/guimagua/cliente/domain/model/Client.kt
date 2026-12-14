@@ -7,4 +7,10 @@ data class Client(
     val name: String,
     val email: String,
     val isActive: Boolean,
+    // Dados pessoais e de faturação, mostrados e editados no Perfil.
+    val phone: String = "",
+    val address: String = "",
+    val postalCode: String? = null,
+    val city: String? = null,
+    val nif: String? = null,
 )

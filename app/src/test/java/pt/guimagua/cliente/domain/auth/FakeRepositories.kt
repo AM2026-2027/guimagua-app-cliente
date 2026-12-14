@@ -86,6 +86,14 @@ class FakeClientRepository(
         if (createResult.isSuccess) byUserId = Result.success(client("new", client.userId))
         return createResult
     }
+
+    var updateResult: Result<Unit> = Result.success(Unit)
+    var updated: Pair<String, ProfileUpdate>? = null
+
+    override suspend fun updateProfile(clientId: String, update: ProfileUpdate): Result<Unit> {
+        updated = clientId to update
+        return updateResult
+    }
 }
 
 fun failure(error: AuthError): Result<Nothing> = Result.failure(AuthException(error))

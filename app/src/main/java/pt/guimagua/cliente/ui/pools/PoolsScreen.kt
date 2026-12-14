@@ -16,11 +16,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
@@ -31,7 +28,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import pt.guimagua.cliente.R
@@ -39,7 +35,6 @@ import pt.guimagua.cliente.domain.model.Pool
 import pt.guimagua.cliente.domain.model.PoolTelemetry
 import pt.guimagua.cliente.domain.model.WaterSample
 import pt.guimagua.cliente.domain.telemetry.WaterState
-import pt.guimagua.cliente.ui.auth.SessionDestination
 import pt.guimagua.cliente.ui.auth.messageRes
 import pt.guimagua.cliente.ui.components.FormErrorMessage
 import pt.guimagua.cliente.ui.theme.GuimaguaTheme
@@ -48,18 +43,13 @@ import java.time.Instant
 
 private const val CLOCK_TICK_MS = 60_000L
 
+/** Separador Início. O ViewModel vem do ecrã principal, que também usa os alertas no sino do cabeçalho. */
 @Composable
 fun PoolsRoute(
-    onNavigate: (SessionDestination) -> Unit,
-    viewModel: PoolsViewModel = hiltViewModel(),
+    viewModel: PoolsViewModel,
+    modifier: Modifier = Modifier,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    LaunchedEffect(uiState.destination) {
-        uiState.destination?.let { destination ->
-            onNavigate(destination)
-            viewModel.onNavigationHandled()
-        }
-    }
     // Relógio para a idade dos dados: avança a cada minuto e acerta-se a cada envio novo.
     val now by produceState(initialValue = Instant.now(), uiState.telemetry) {
         value = Instant.now()
@@ -73,7 +63,7 @@ fun PoolsRoute(
         now = now,
         onSelectPool = viewModel::onSelectPool,
         onRetry = viewModel::onRetry,
-        onSignOut = viewModel::onSignOut,
+        modifier = modifier,
     )
 }
 
@@ -84,51 +74,42 @@ fun PoolsScreen(
     now: Instant,
     onSelectPool: (String) -> Unit,
     onRetry: () -> Unit,
-    onSignOut: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Header(name = uiState.clientFirstName, subtitle = uiState.selectedPool?.label, onSignOut = onSignOut)
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Greeting(name = uiState.clientFirstName, subtitle = uiState.selectedPool?.label)
 
-            when {
-                uiState.isLoading -> Loading(stringResource(R.string.pools_loading))
-                uiState.failure != null -> {
-                    FormErrorMessage(stringResource(uiState.failure.messageRes()))
-                    Button(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(stringResource(R.string.pools_retry))
-                    }
+        when {
+            uiState.isLoading -> Loading(stringResource(R.string.pools_loading))
+            uiState.failure != null -> {
+                FormErrorMessage(stringResource(uiState.failure.messageRes()))
+                Button(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.pools_retry))
                 }
-                uiState.pools.isEmpty() -> EmptyPools()
-                else -> PoolContent(uiState = uiState, now = now, onSelectPool = onSelectPool, onRetry = onRetry)
             }
+            uiState.pools.isEmpty() -> EmptyPools()
+            else -> PoolContent(uiState = uiState, now = now, onSelectPool = onSelectPool, onRetry = onRetry)
         }
     }
 }
 
 @Composable
-private fun Header(name: String?, subtitle: String?, onSignOut: () -> Unit) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = name?.let { stringResource(R.string.home_greeting, it) } ?: stringResource(R.string.home_greeting_no_name),
-                modifier = Modifier.semantics { heading() },
-                style = MaterialTheme.typography.headlineSmall,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            subtitle?.let {
-                Text(text = it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        TextButton(onClick = onSignOut, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.sign_out))
+private fun Greeting(name: String?, subtitle: String?) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = name?.let { stringResource(R.string.home_greeting, it) } ?: stringResource(R.string.home_greeting_no_name),
+            modifier = Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineSmall,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        subtitle?.let {
+            Text(text = it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -259,7 +240,6 @@ private fun PoolsScreenPreview() {
                 now = now,
                 onSelectPool = {},
                 onRetry = {},
-                onSignOut = {},
             )
         }
     }

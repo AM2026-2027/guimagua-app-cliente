@@ -1,5 +1,7 @@
 package pt.guimagua.cliente.domain.auth
 
+import pt.guimagua.cliente.domain.model.Client
+
 /** Dados do formulário "Criar conta". */
 data class RegistrationForm(
     val name: String = "",
@@ -79,6 +81,65 @@ fun ProfileForm.toNewClient(userId: String, name: String, email: String, phone: 
     name = name.trim(),
     nameLower = ClientRules.nameLower(name),
     email = ClientRules.normalizeEmail(email),
+    phone = ClientRules.compact(phone),
+    address = address.trim(),
+    postalCode = postalCode.trim().ifEmpty { null },
+    city = city.trim().ifEmpty { null },
+    nif = ClientRules.compact(nif).ifEmpty { null },
+)
+
+/** Dados pessoais e de faturação editados no Perfil (as mesmas regras do registo e do backoffice). */
+data class BillingForm(
+    val name: String = "",
+    val phone: String = "",
+    val address: String = "",
+    val postalCode: String = "",
+    val city: String = "",
+    val nif: String = "",
+)
+
+data class BillingErrors(
+    val name: FieldError? = null,
+    val phone: FieldError? = null,
+    val address: FieldError? = null,
+    val postalCode: FieldError? = null,
+    val nif: FieldError? = null,
+) {
+    val isValid: Boolean
+        get() = name == null && phone == null && address == null && postalCode == null && nif == null
+}
+
+fun BillingForm.validate(): BillingErrors = BillingErrors(
+    name = ClientRules.validateName(name),
+    phone = ClientRules.validatePhone(phone),
+    address = ClientRules.validateAddress(address),
+    postalCode = ClientRules.validatePostalCode(postalCode),
+    nif = ClientRules.validateNif(nif),
+)
+
+fun Client.toBillingForm(): BillingForm = BillingForm(
+    name = name,
+    phone = phone,
+    address = address,
+    postalCode = postalCode.orEmpty(),
+    city = city.orEmpty(),
+    nif = nif.orEmpty(),
+)
+
+/** Campos que o cliente pode alterar na sua ficha; `name_lower` acompanha o nome para a pesquisa do backoffice. */
+data class ProfileUpdate(
+    val name: String,
+    val nameLower: String,
+    val phone: String,
+    val address: String,
+    val postalCode: String?,
+    val city: String?,
+    val nif: String?,
+)
+
+fun BillingForm.toProfileUpdate(): ProfileUpdate = ProfileUpdate(
+    name = name.trim(),
+    nameLower = ClientRules.nameLower(name),
     phone = ClientRules.compact(phone),
     address = address.trim(),
     postalCode = postalCode.trim().ifEmpty { null },
