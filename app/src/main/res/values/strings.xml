@@ -1,4 +1,297 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Guimágua</string>
-    <string name="home_placeholder">Em breve: as suas piscinas e os valores da água em tempo real.</string>
+
+    <!-- Comuns -->
+    <string name="password_show">Mostrar palavra-passe</string>
+    <string name="password_hide">Esconder palavra-passe</string>
+    <string name="sign_out">Terminar sessão</string>
+    <string name="start_loading">A abrir a sua conta…</string>
+
+    <!-- Entrar -->
+    <string name="login_subtitle">A sua piscina, sempre à mão.</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Palavra-passe</string>
+    <string name="login_submit">Entrar</string>
+    <string name="login_forgot_password">Esqueceu-se da palavra-passe?</string>
+    <string name="login_reset_sent">Se existir uma conta com este email, enviámos um link para escolher uma palavra-passe nova. Veja também a pasta de spam.</string>
+    <string name="login_no_account">Ainda não tem conta?</string>
+    <string name="login_create_account">Criar conta</string>
+
+    <!-- Criar conta -->
+    <string name="register_title">Criar conta</string>
+    <string name="register_subtitle">Se já é cliente da Guimágua, use o email que nos deu: a sua ficha fica ligada à conta.</string>
+    <string name="field_name">Nome</string>
+    <string name="field_phone">Telefone</string>
+    <string name="field_phone_hint">Ex.: 912 345 678</string>
+    <string name="field_password_new">Palavra-passe</string>
+    <string name="field_password_confirmation">Confirmar palavra-passe</string>
+    <string name="register_password_rules">Mínimo de 8 caracteres, com pelo menos uma letra e um número.</string>
+    <string name="register_submit">Criar conta</string>
+    <string name="register_have_account">Já tenho conta</string>
+
+    <!-- Confirmar email -->
+    <string name="verify_title">Confirme o seu email</string>
+    <string name="verify_body">Enviámos um link para %1$s. Abra o email, carregue no link e volte à app.</string>
+    <string name="verify_body_no_email">Enviámos um link para o seu email. Abra o email, carregue no link e volte à app.</string>
+    <string name="verify_spam">Não encontra o email? Veja a pasta de spam ou peça um novo.</string>
+    <string name="verify_check">Já confirmei</string>
+    <string name="verify_resend">Reenviar email</string>
+    <string name="verify_not_yet">O email ainda não foi confirmado. Carregue no link do email e tente de novo.</string>
+    <string name="verify_resent">Enviámos um email novo.</string>
+
+    <!-- Os seus dados -->
+    <string name="profile_title">Os seus dados</string>
+    <string name="profile_subtitle">Falta só a morada para a Guimágua o poder visitar e faturar.</string>
+    <string name="field_address">Morada</string>
+    <string name="field_postal_code">Código postal (opcional)</string>
+    <!-- O código postal português usa hífen (0000-000), não travessão. -->
+    <string name="field_postal_code_hint" tools:ignore="TypographyDashes">Formato 0000-000</string>
+    <string name="field_city">Localidade (opcional)</string>
+    <string name="field_nif">NIF (opcional)</string>
+    <string name="profile_submit">Guardar e continuar</string>
+
+    <!-- Ecrã principal: cabeçalho e separadores (vindos do PR #9) -->
+    <string name="brand_subtitle">Área de cliente</string>
+    <string name="header_notifications_cd">Alertas da água</string>
+    <string name="header_notifications_alert_cd">Tem alertas na água da piscina</string>
+    <string name="header_profile_cd">Abrir perfil</string>
+    <string name="tab_home">Início</string>
+    <string name="tab_services">Serviços</string>
+    <string name="tab_pools">Piscinas</string>
+    <string name="tab_profile">Perfil</string>
+
+    <!-- Pedidos (RF-CLI02) -->
+    <string name="assistance_kicker">ASSISTÊNCIA TÉCNICA</string>
+    <string name="assistance_title">Reportar avaria ou pedir orçamento</string>
+    <string name="assistance_text">Detetou algum problema na piscina ou quer um orçamento? Envie-nos um pedido.</string>
+    <string name="assistance_action">Novo pedido</string>
+    <string name="requests_kicker">SERVIÇOS</string>
+    <string name="requests_title">Os meus pedidos</string>
+    <string name="requests_intro">Reporte avarias, peça orçamentos de remodelação ou uma visita técnica e acompanhe aqui a resposta da Guimágua.</string>
+    <string name="requests_new">Novo pedido</string>
+    <string name="requests_empty">Ainda não fez nenhum pedido.</string>
+    <string name="requests_no_pools">Ainda não há piscinas ativas na sua conta. Contacte a Guimágua para as associar.</string>
+    <string name="requests_load_more">Ver pedidos mais antigos</string>
+    <plurals name="requests_photos_failed">
+        <item quantity="one">O pedido foi enviado, mas %1$d fotografia não foi enviada.</item>
+        <item quantity="other">O pedido foi enviado, mas %1$d fotografias não foram enviadas.</item>
+    </plurals>
+    <string name="requests_photos_retry">Tentar de novo</string>
+    <string name="requests_photos_discard">Enviar sem elas</string>
+    <string name="request_sent">Pedido enviado. A Guimágua vai analisá-lo.</string>
+    <string name="request_sent_photos_pending">Pedido enviado. Faltam fotografias por enviar.</string>
+    <string name="request_type_breakdown">Avaria</string>
+    <string name="request_type_quote">Orçamento de remodelação</string>
+    <string name="request_type_maintenance">Visita técnica</string>
+    <string name="request_type_other">Pedido</string>
+    <string name="request_type_breakdown_hint">Um técnico vai à piscina fazer o diagnóstico. Se já houver uma avaria por diagnosticar nesta piscina, o pedido junta-se a ela.</string>
+    <string name="request_type_quote_hint">Para obras ou remodelações: a equipa comercial entra em contacto consigo.</string>
+    <string name="request_type_maintenance_hint">Para uma visita da equipa técnica (limpeza, afinações, dúvidas).</string>
+    <string name="request_urgent">Urgente</string>
+    <string name="request_response">Resposta da Guimágua</string>
+    <plurals name="request_anomalies">
+        <item quantity="one">%1$d avaria</item>
+        <item quantity="other">%1$d avarias agrupadas</item>
+    </plurals>
+    <string name="request_sheet_title">Novo pedido</string>
+    <string name="request_field_type">Tipo de pedido</string>
+    <string name="request_field_pool">Piscina</string>
+    <string name="request_field_equipment">Equipamento (opcional)</string>
+    <string name="request_field_description">Descrição</string>
+    <string name="request_field_description_hint">Descreva o problema ou o que pretende…</string>
+    <string name="request_description_counter">Caracteres: %1$d/%2$d</string>
+    <string name="request_field_urgent">Urgente</string>
+    <string name="request_field_urgent_hint">Precisa de uma visita o mais depressa possível.</string>
+    <string name="request_field_photos">Fotografias (%1$d/%2$d)</string>
+    <string name="request_photo_camera">Tirar fotografia</string>
+    <string name="request_photo_gallery">Escolher da galeria</string>
+    <string name="request_photo_remove">Remover</string>
+    <string name="request_photo_cd">Fotografia %1$d</string>
+    <string name="request_photo_failed">Não foi possível obter a fotografia. Tente de novo.</string>
+    <string name="request_submit">Enviar pedido</string>
+    <string name="request_error_pool">Escolha a piscina.</string>
+    <string name="request_error_description_short">Descreva o pedido com pelo menos 10 caracteres.</string>
+    <string name="request_error_description_long">A descrição pode ter até 1000 caracteres.</string>
+    <string name="request_error_photos">Pode anexar até 3 fotografias.</string>
+    <string name="equipment_filtration_pump">Bomba de filtração</string>
+    <string name="equipment_filter">Filtro</string>
+    <string name="equipment_salt_chlorinator">Eletrólise de sal</string>
+    <string name="equipment_heating">Aquecimento</string>
+    <string name="equipment_lighting">Iluminação</string>
+    <string name="equipment_electrical_panel">Quadro elétrico</string>
+    <string name="equipment_cleaning_robot">Robot de limpeza</string>
+    <string name="equipment_structure">Estrutura/revestimento</string>
+    <string name="equipment_other">Outro</string>
+    <string name="progress_received">Recebido</string>
+    <string name="progress_in_analysis">Em análise</string>
+    <string name="progress_responded">Respondido</string>
+    <string name="progress_diagnosis_pending">A aguardar visita de diagnóstico</string>
+    <string name="progress_diagnosis_scheduled">Visita de diagnóstico marcada</string>
+    <string name="progress_not_confirmed">Avaria não confirmada</string>
+    <string name="progress_quote_in_preparation">Orçamento em preparação</string>
+    <string name="progress_quote_sent">Orçamento enviado</string>
+    <string name="progress_quote_accepted">Orçamento aceite</string>
+    <string name="progress_quote_rejected">Orçamento recusado</string>
+    <string name="progress_paid">Pagamento recebido</string>
+    <string name="progress_repair_scheduled">Reparação marcada</string>
+
+    <!-- Arquivo de relatórios (RF-CLI03) -->
+    <string name="reports_kicker">DOCUMENTAÇÃO TÉCNICA</string>
+    <string name="reports_title">Histórico de visitas e relatórios</string>
+    <string name="reports_intro">Consulte e descarregue o relatório de cada intervenção, com as leituras, as fotografias e os valores.</string>
+    <string name="reports_empty">Ainda não há intervenções concluídas nesta piscina.</string>
+    <string name="reports_load_more">Ver visitas mais antigas</string>
+    <string name="reports_open">Ver relatório</string>
+    <string name="report_by_technician">Técnico: %1$s</string>
+    <string name="report_title">Relatório da intervenção</string>
+    <string name="report_section_visit">Dados da intervenção</string>
+    <string name="report_section_readings">Leituras físico-químicas</string>
+    <string name="report_section_checklist">Checklist</string>
+    <string name="report_section_prices">Produtos, serviços e valores</string>
+    <string name="report_section_notes">Notas do técnico</string>
+    <string name="report_section_photos">Fotografias</string>
+    <string name="report_field_date">Data</string>
+    <string name="report_field_checkin">Início no local</string>
+    <string name="report_field_checkout">Conclusão</string>
+    <string name="report_field_service">Serviço</string>
+    <string name="report_field_technician">Técnico</string>
+    <string name="report_service_unknown">Visita técnica</string>
+    <string name="report_product_unknown">Produto</string>
+    <string name="report_no_readings">Sem leituras registadas.</string>
+    <string name="report_no_checklist">Sem checklist registada.</string>
+    <string name="report_no_prices">Sem serviços nem produtos registados.</string>
+    <string name="report_no_photos">Sem fotografias.</string>
+    <string name="report_task_done">feita</string>
+    <string name="report_task_not_done">não feita</string>
+    <string name="report_value_ph">pH %1$s</string>
+    <string name="report_value_chlorine">Cloro %1$s ppm</string>
+    <string name="report_value_temperature">Temperatura %1$s °C</string>
+    <string name="report_value_salinity">Salinidade %1$s g/L</string>
+    <string name="report_reading_time">Registo</string>
+    <string name="report_reading_ph">pH</string>
+    <string name="report_reading_chlorine">Cloro (ppm)</string>
+    <string name="report_reading_temperature">Temperatura (°C)</string>
+    <string name="report_reading_salinity">Salinidade (g/L)</string>
+    <string name="report_price_description">Descrição</string>
+    <string name="report_price_quantity">Quantidade</string>
+    <string name="report_price_unit">Preço unitário</string>
+    <string name="report_price_total">Total</string>
+    <string name="report_price_grand_total">Total: %1$s</string>
+    <string name="report_price_not_recorded">não registado</string>
+    <string name="report_prices_from_quote">Valores do orçamento aceite para esta reparação.</string>
+    <string name="report_prices_missing">Há valores que não foram registados nesta intervenção; por isso não se mostra o total.</string>
+    <string name="report_prices_vat">Valores com IVA incluído.</string>
+    <string name="report_photo_before">Antes</string>
+    <string name="report_photo_after">Depois</string>
+    <string name="report_photo_extra">Fotografia extra %1$d</string>
+    <string name="report_photo_signature">Assinatura do cliente</string>
+    <plurals name="report_photos_missing_count">
+        <item quantity="one">Não foi possível obter %1$d fotografia.</item>
+        <item quantity="other">Não foi possível obter %1$d fotografias.</item>
+    </plurals>
+    <string name="report_save_pdf">Guardar PDF</string>
+    <string name="report_share">Partilhar</string>
+    <string name="report_share_title">Partilhar relatório</string>
+    <string name="report_saved">Relatório guardado.</string>
+    <string name="report_export_failed">Não foi possível gerar o relatório. Tente de novo.</string>
+    <string name="report_pdf_brand">Guimágua · Piscinas</string>
+    <string name="report_pdf_title">Relatório de intervenção</string>
+    <string name="report_pdf_client">Cliente</string>
+    <string name="report_pdf_pool">Piscina</string>
+    <string name="report_pdf_footer">Gerado na App Cliente Guimágua em %1$s · Página %2$d</string>
+
+    <!-- Perfil & Definições -->
+    <string name="profile_kicker">CONTA</string>
+    <string name="settings_title">Perfil &amp; Definições</string>
+    <string name="profile_edit_action">Editar</string>
+    <string name="profile_section_pools">As suas piscinas</string>
+    <string name="profile_no_pools">Sem piscinas ativas associadas.</string>
+    <string name="profile_section_billing">Dados pessoais e de faturação</string>
+    <string name="profile_field_nif">NIF</string>
+    <string name="profile_value_not_defined">Não definido</string>
+    <string name="profile_app_version">Guimágua · Versão %1$s</string>
+    <string name="profile_edit_sheet_title">Editar dados pessoais e de faturação</string>
+    <string name="profile_save_button">Guardar alterações</string>
+    <string name="profile_cancel_button">Cancelar</string>
+    <string name="profile_save_success">Dados atualizados.</string>
+
+    <!-- A minha piscina (RF-CLI01) -->
+    <string name="home_greeting">Olá, %1$s</string>
+    <string name="home_greeting_no_name">Olá</string>
+    <string name="pools_loading">A carregar as suas piscinas…</string>
+    <string name="pools_retry">Tentar de novo</string>
+    <string name="pools_empty_title">Ainda não tem piscinas registadas</string>
+    <string name="pools_empty_body">A Guimágua acrescenta as suas piscinas depois da primeira visita. Se já devia ter piscinas, contacte-nos.</string>
+    <string name="pools_selector">Escolher a piscina</string>
+
+    <string name="visit_title">Próxima visita</string>
+    <string name="visit_date_time">%1$s, às %2$s</string>
+    <string name="visit_technician">Técnico: %1$s</string>
+    <string name="visit_none">Sem visitas marcadas para esta piscina.</string>
+    <string name="visit_unavailable">Não foi possível carregar a próxima visita.</string>
+
+    <string name="water_title">Estado da água</string>
+    <string name="water_source_sensor">Sensor · %1$s</string>
+    <string name="water_age_now">agora mesmo</string>
+    <plurals name="water_age_minutes">
+        <item quantity="one">há %d minuto</item>
+        <item quantity="other">há %d minutos</item>
+    </plurals>
+    <plurals name="water_age_hours">
+        <item quantity="one">há %d hora</item>
+        <item quantity="other">há %d horas</item>
+    </plurals>
+    <string name="water_stale">Sem dados novos %1$s. Os valores podem estar desatualizados.</string>
+    <string name="water_stale_no_date">Sem data do último envio. Os valores podem estar desatualizados.</string>
+    <string name="water_no_data">Esta piscina ainda não envia dados.</string>
+    <string name="water_footer">Os valores vêm do sensor da piscina e atualizam-se sozinhos.</string>
+
+    <string name="metric_ph">pH</string>
+    <string name="metric_chlorine">Cloro livre</string>
+    <string name="metric_temperature">Temperatura</string>
+    <string name="metric_salinity">Salinidade</string>
+    <string name="unit_chlorine">ppm</string>
+    <string name="unit_temperature">°C</string>
+    <string name="unit_salinity">g/L</string>
+    <string name="metric_ideal">Ideal %1$s–%2$s</string>
+    <string name="metric_no_value">—</string>
+    <string name="level_good">Bom</string>
+    <string name="level_low">Baixo</string>
+    <string name="level_high">Alto</string>
+    <plurals name="metric_history">
+        <item quantity="one">Última leitura: %2$s</item>
+        <item quantity="other">Últimas %1$d leituras: de %2$s a %3$s</item>
+    </plurals>
+
+    <string name="alert_low">%1$s está baixo (%2$s).</string>
+    <string name="alert_high">%1$s está alto (%2$s).</string>
+    <string name="alert_body">O ideal é entre %1$s e %2$s. A Guimágua acompanha estes valores e vai tratar do assunto.</string>
+
+    <!-- Erros dos campos -->
+    <string name="error_required">Campo obrigatório.</string>
+    <string name="error_name_length">O nome deve ter entre 3 e 100 caracteres.</string>
+    <string name="error_email_invalid">Indique um email válido (ex.: nome@exemplo.pt).</string>
+    <string name="error_phone_invalid">Telefone inválido: 9 dígitos de móvel (91/92/93/96) ou fixo (2…), com +351 opcional.</string>
+    <string name="error_postal_code_invalid" tools:ignore="TypographyDashes">Formato 0000-000.</string>
+    <string name="error_nif_invalid">O NIF tem exatamente 9 dígitos.</string>
+    <string name="error_password_too_short">A palavra-passe tem de ter pelo menos 8 caracteres.</string>
+    <string name="error_password_missing_letter">A palavra-passe tem de ter pelo menos uma letra.</string>
+    <string name="error_password_missing_digit">A palavra-passe tem de ter pelo menos um número.</string>
+    <string name="error_password_mismatch">As palavras-passe não coincidem.</string>
+    <string name="error_password_required">Indique a palavra-passe.</string>
+
+    <!-- Motivos de recusa ou erro -->
+    <string name="failure_invalid_credentials">Email ou palavra-passe incorretos.</string>
+    <string name="failure_email_in_use">Já existe uma conta com este email. Entre com ela ou recupere a palavra-passe.</string>
+    <string name="failure_invalid_email">Este email não é válido.</string>
+    <string name="failure_account_disabled">Esta conta foi desativada. Contacte a Guimágua.</string>
+    <string name="failure_network">Sem ligação à internet. Verifique a rede e tente de novo.</string>
+    <string name="failure_too_many_attempts">Demasiadas tentativas. Aguarde uns minutos e tente de novo.</string>
+    <string name="failure_weak_password">A palavra-passe não cumpre as regras de segurança. Escolha outra.</string>
+    <string name="failure_permission_denied">Sem permissão para aceder aos dados da conta. Contacte a Guimágua.</string>
+    <string name="failure_profile_not_found">Não encontrámos o perfil desta conta. Contacte a Guimágua.</string>
+    <string name="failure_not_a_client">Esta conta não é de cliente. A equipa da Guimágua usa a App Guimágua ou o backoffice.</string>
+    <string name="failure_inactive">Esta conta está inativa. Contacte a Guimágua.</string>
+    <string name="failure_email_linked_elsewhere">Este email já está associado a outra conta. Contacte a Guimágua.</string>
+    <string name="failure_unknown">Ocorreu um erro inesperado. Tente de novo.</string>
 </resources>
