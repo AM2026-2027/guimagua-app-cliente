@@ -6,21 +6,25 @@ Atua como Engenheiro Android Sénior. Em caso de conflito entre este ficheiro e 
 ## 1. Contexto do produto
 
 - **Guimágua**: empresa de construção, remodelação e manutenção de piscinas.
-- **Esta app (App Cliente)** é a app dos proprietários das piscinas: conta do cliente, as suas piscinas, valores da água em tempo real (RF-CLI01), pedidos de assistência e visitas agendadas.
-- **Ecossistema**: Backoffice Web (só `admin`), **App Guimágua** (técnicos e comerciais, outro repositório) e esta app. Todos partilham o **mesmo projeto Firebase** (`guimagua-app`: Auth e Cloud Firestore).
+- **Esta app (App Cliente)** é a app dos proprietários das piscinas: conta do cliente ligada à ficha do backoffice, as suas piscinas, valores da água em tempo real e alertas (RF-CLI01), próxima visita, pedidos de assistência (RF-CLI02) e relatórios das visitas com PDF (RF-CLI03).
+- **Ecossistema**: Backoffice Web (só `admin`), **App Guimágua** (técnicos e comerciais, outro repositório) e esta app. Todos partilham o **mesmo projeto Firebase** (`guimagua-app`: Auth, Cloud Firestore e Storage).
 - **A documentação vive no repositório do backoffice** ([`AM2026-2027/guimagua-web-backoffice`](https://github.com/AM2026-2027/guimagua-web-backoffice), pasta `docs/`). Quando os repositórios estão lado a lado na mesma pasta, o caminho local é `../guimagua-web-backoffice/docs/`.
   - `docs/modelo-dados.md`: modelo de dados oficial (coleções e campos);
-  - `docs/decisoes.md`: decisões tomadas (D-xx).
+  - `docs/decisoes.md`: decisões tomadas (D-xx);
+  - `docs/05-app-cliente/`: ecrãs, regras, dados, testes e limitações desta app; protótipos em `docs/05-app-cliente/prototipos/`;
+  - `docs/01-requisitos/requisitos.md` (RF-CLI), `docs/02-arquitetura/` (apps, sequências, estados), `docs/03-dados/` (validações, regras, índices);
+  - `docs/10-manuais/cliente.md` e `docs/09-testes/teste-final.md`.
 - **Precedência:** `AGENTS.md` > `docs/decisoes.md` > `docs/modelo-dados.md` > cards do Trello, protótipos e diagramas. Quando um card ou diagrama contradiz uma decisão, prevalece a decisão.
 
 ## 2. O que já existe na `main` (ler antes de propor)
 
 - Projeto Gradle com catálogo de versões em `gradle/libs.versions.toml` (as mesmas versões da App Guimágua); módulo único `:app`; package `pt.guimagua.cliente`; `minSdk` 26, `targetSdk` 37.
 - `GuimaguaClienteApp` (`@HiltAndroidApp`) e `MainActivity` (`@AndroidEntryPoint`).
-- `core/di/FirebaseModule.kt`: fornece `FirebaseAuth` e `FirebaseFirestore` (cache persistente).
+- `core/di/FirebaseModule.kt`: fornece `FirebaseAuth`, `FirebaseFirestore` (cache persistente) e `FirebaseStorage`.
 - `core/time/LisbonTime.kt`: datas em `Europe/Lisbon` e formatação PT-PT.
 - `domain/model/UserRole.kt`: perfis das contas com conversão de e para os valores do Firestore.
-- `ui/`: tema Guimágua (D-03), navegação (`GuimaguaNavHost`, `Routes`) e um ecrã inicial provisório.
+- `ui/`: tema Guimágua (D-03) e navegação (`GuimaguaNavHost`, `Routes`).
+- **Funcionalidades implementadas** (descritas em `docs/05-app-cliente/README.md`): criar conta, confirmar o email, ligação à ficha pelo email e dados iniciais (`ui/auth/`); separadores Início com o estado da água, alertas e a próxima visita (`ui/pools/`), Serviços com os pedidos (`ui/requests/`), Piscinas com o histórico e o relatório em PDF (`ui/reports/`) e Perfil com os dados de faturação (`ui/profile/`). 76 testes unitários.
 - `scripts/check-layers.sh`: verificação das fronteiras entre camadas (corre também no CI).
 
 ## 3. Grupos, branches e fronteiras
@@ -31,6 +35,9 @@ Os módulos da App Cliente pertencem ao **Grupo B**, salvo indicação em contr�
 |---|---|---|---|
 | conta-cliente | registo, login | `feat/b-conta-cliente` | `ui/auth/`, `data/auth/` |
 | telemetria | RF-CLI01 | `feat/b-telemetria` | `ui/pools/`, `domain/telemetry/` |
+| pedidos | RF-CLI02 | `feat/b-pedidos` | `ui/requests/`, `domain/requests/` |
+| relatorios | RF-CLI03 | `feat/b-relatorios` | `ui/reports/`, `domain/reports/`, `data/reports/` |
+| navegacao-perfil | separadores, dados de faturação | `feat/b-navegacao-perfil` | `ui/home/`, `ui/profile/` |
 
 **Fluxo Git:** `feat/<a|b>-<modulo>` → PR para `grupo-<a|b>` → PR de `grupo-<a|b>` para `main`.
 
@@ -49,7 +56,7 @@ Os módulos da App Cliente pertencem ao **Grupo B**, salvo indicação em contr�
 
 ## 4. Modelo de dados
 
-- A fonte de verdade é `docs/modelo-dados.md` do backoffice. A App Cliente usa sobretudo `users`, `clients`, `pools`, `pool_telemetry`, `tickets`, `appointments` e `settings/alert_thresholds`.
+- A fonte de verdade é `docs/modelo-dados.md` do backoffice. A App Cliente usa sobretudo `users`, `clients`, `pools`, `pool_telemetry`, `pool_readings`, `tickets`, `appointments`, `settings/alert_thresholds` e `settings/counters` (número de cliente).
 - Campos em inglês `snake_case` no Firestore e `camelCase` no Kotlin, ligados com `@get:PropertyName` / `@set:PropertyName` nos DTOs de `data/firestore/`.
 - Campos novos só podem ser **acrescentados** (nunca renomear nem remover) e têm de aparecer no plano marcados como "campo novo — validar com a equipa web".
 - **Enums** em minúsculas `snake_case` no Firestore (D-07); o domínio usa `enum class` com `firestoreValue` e `fromFirestore(...)`. Valores desconhecidos não podem rebentar a app.
