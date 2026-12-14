@@ -50,10 +50,57 @@
     <string name="field_nif">NIF (opcional)</string>
     <string name="profile_submit">Guardar e continuar</string>
 
-    <!-- Início -->
+    <!-- A minha piscina (RF-CLI01) -->
     <string name="home_greeting">Olá, %1$s</string>
     <string name="home_greeting_no_name">Olá</string>
-    <string name="home_placeholder">Em breve: as suas piscinas e os valores da água em tempo real.</string>
+    <string name="pools_loading">A carregar as suas piscinas…</string>
+    <string name="pools_retry">Tentar de novo</string>
+    <string name="pools_empty_title">Ainda não tem piscinas registadas</string>
+    <string name="pools_empty_body">A Guimágua acrescenta as suas piscinas depois da primeira visita. Se já devia ter piscinas, contacte-nos.</string>
+    <string name="pools_selector">Escolher a piscina</string>
+
+    <string name="visit_title">Próxima visita</string>
+    <string name="visit_date_time">%1$s, às %2$s</string>
+    <string name="visit_technician">Técnico: %1$s</string>
+    <string name="visit_none">Sem visitas marcadas para esta piscina.</string>
+    <string name="visit_unavailable">Não foi possível carregar a próxima visita.</string>
+
+    <string name="water_title">Estado da água</string>
+    <string name="water_source_sensor">Sensor · %1$s</string>
+    <string name="water_age_now">agora mesmo</string>
+    <plurals name="water_age_minutes">
+        <item quantity="one">há %d minuto</item>
+        <item quantity="other">há %d minutos</item>
+    </plurals>
+    <plurals name="water_age_hours">
+        <item quantity="one">há %d hora</item>
+        <item quantity="other">há %d horas</item>
+    </plurals>
+    <string name="water_stale">Sem dados novos %1$s. Os valores podem estar desatualizados.</string>
+    <string name="water_stale_no_date">Sem data do último envio. Os valores podem estar desatualizados.</string>
+    <string name="water_no_data">Esta piscina ainda não envia dados.</string>
+    <string name="water_footer">Os valores vêm do sensor da piscina e atualizam-se sozinhos.</string>
+
+    <string name="metric_ph">pH</string>
+    <string name="metric_chlorine">Cloro livre</string>
+    <string name="metric_temperature">Temperatura</string>
+    <string name="metric_salinity">Salinidade</string>
+    <string name="unit_chlorine">ppm</string>
+    <string name="unit_temperature">°C</string>
+    <string name="unit_salinity">g/L</string>
+    <string name="metric_ideal">Ideal %1$s–%2$s</string>
+    <string name="metric_no_value">—</string>
+    <string name="level_good">Bom</string>
+    <string name="level_low">Baixo</string>
+    <string name="level_high">Alto</string>
+    <plurals name="metric_history">
+        <item quantity="one">Última leitura: %2$s</item>
+        <item quantity="other">Últimas %1$d leituras: de %2$s a %3$s</item>
+    </plurals>
+
+    <string name="alert_low">%1$s está baixo (%2$s).</string>
+    <string name="alert_high">%1$s está alto (%2$s).</string>
+    <string name="alert_body">O ideal é entre %1$s e %2$s. A Guimágua acompanha estes valores e vai tratar do assunto.</string>
 
     <!-- Erros dos campos -->
     <string name="error_required">Campo obrigatório.</string>

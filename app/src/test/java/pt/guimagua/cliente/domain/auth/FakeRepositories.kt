@@ -28,6 +28,7 @@ class FakeAuthRepository(
     var resetEmail: String? = null
 
     override val isSignedIn: Boolean get() = signedIn
+    override val currentUserId: String? get() = if (signedIn) "uid-1" else null
     override val currentEmail: String? get() = "empresa@gmail.com"
 
     override suspend fun signIn(email: String, password: String): Result<Unit> {

@@ -7,6 +7,9 @@ import pt.guimagua.cliente.domain.model.ClientUser
 interface AuthRepository {
     val isSignedIn: Boolean
 
+    /** `uid` da sessão atual. */
+    val currentUserId: String?
+
     /** Email da sessão atual, para o ecrã "Confirme o seu email". */
     val currentEmail: String?
 
