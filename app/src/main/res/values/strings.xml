@@ -59,7 +59,6 @@
     <string name="tab_services">Serviços</string>
     <string name="tab_pools">Piscinas</string>
     <string name="tab_profile">Perfil</string>
-    <string name="pools_placeholder">Em breve: relatórios e histórico das suas piscinas.</string>
 
     <!-- Pedidos (RF-CLI02) -->
     <string name="assistance_kicker">ASSISTÊNCIA TÉCNICA</string>
@@ -135,6 +134,71 @@
     <string name="progress_quote_rejected">Orçamento recusado</string>
     <string name="progress_paid">Pagamento recebido</string>
     <string name="progress_repair_scheduled">Reparação marcada</string>
+
+    <!-- Arquivo de relatórios (RF-CLI03) -->
+    <string name="reports_kicker">DOCUMENTAÇÃO TÉCNICA</string>
+    <string name="reports_title">Histórico de visitas e relatórios</string>
+    <string name="reports_intro">Consulte e descarregue o relatório de cada intervenção, com as leituras, as fotografias e os valores.</string>
+    <string name="reports_empty">Ainda não há intervenções concluídas nesta piscina.</string>
+    <string name="reports_load_more">Ver visitas mais antigas</string>
+    <string name="reports_open">Ver relatório</string>
+    <string name="report_by_technician">Técnico: %1$s</string>
+    <string name="report_title">Relatório da intervenção</string>
+    <string name="report_section_visit">Dados da intervenção</string>
+    <string name="report_section_readings">Leituras físico-químicas</string>
+    <string name="report_section_checklist">Checklist</string>
+    <string name="report_section_prices">Produtos, serviços e valores</string>
+    <string name="report_section_notes">Notas do técnico</string>
+    <string name="report_section_photos">Fotografias</string>
+    <string name="report_field_date">Data</string>
+    <string name="report_field_checkin">Início no local</string>
+    <string name="report_field_checkout">Conclusão</string>
+    <string name="report_field_service">Serviço</string>
+    <string name="report_field_technician">Técnico</string>
+    <string name="report_service_unknown">Visita técnica</string>
+    <string name="report_product_unknown">Produto</string>
+    <string name="report_no_readings">Sem leituras registadas.</string>
+    <string name="report_no_checklist">Sem checklist registada.</string>
+    <string name="report_no_prices">Sem serviços nem produtos registados.</string>
+    <string name="report_no_photos">Sem fotografias.</string>
+    <string name="report_task_done">feita</string>
+    <string name="report_task_not_done">não feita</string>
+    <string name="report_value_ph">pH %1$s</string>
+    <string name="report_value_chlorine">Cloro %1$s ppm</string>
+    <string name="report_value_temperature">Temperatura %1$s °C</string>
+    <string name="report_value_salinity">Salinidade %1$s g/L</string>
+    <string name="report_reading_time">Registo</string>
+    <string name="report_reading_ph">pH</string>
+    <string name="report_reading_chlorine">Cloro (ppm)</string>
+    <string name="report_reading_temperature">Temperatura (°C)</string>
+    <string name="report_reading_salinity">Salinidade (g/L)</string>
+    <string name="report_price_description">Descrição</string>
+    <string name="report_price_quantity">Quantidade</string>
+    <string name="report_price_unit">Preço unitário</string>
+    <string name="report_price_total">Total</string>
+    <string name="report_price_grand_total">Total: %1$s</string>
+    <string name="report_price_not_recorded">não registado</string>
+    <string name="report_prices_from_quote">Valores do orçamento aceite para esta reparação.</string>
+    <string name="report_prices_missing">Há valores que não foram registados nesta intervenção; por isso não se mostra o total.</string>
+    <string name="report_prices_vat">Valores com IVA incluído.</string>
+    <string name="report_photo_before">Antes</string>
+    <string name="report_photo_after">Depois</string>
+    <string name="report_photo_extra">Fotografia extra %1$d</string>
+    <string name="report_photo_signature">Assinatura do cliente</string>
+    <plurals name="report_photos_missing_count">
+        <item quantity="one">Não foi possível obter %1$d fotografia.</item>
+        <item quantity="other">Não foi possível obter %1$d fotografias.</item>
+    </plurals>
+    <string name="report_save_pdf">Guardar PDF</string>
+    <string name="report_share">Partilhar</string>
+    <string name="report_share_title">Partilhar relatório</string>
+    <string name="report_saved">Relatório guardado.</string>
+    <string name="report_export_failed">Não foi possível gerar o relatório. Tente de novo.</string>
+    <string name="report_pdf_brand">Guimágua · Piscinas</string>
+    <string name="report_pdf_title">Relatório de intervenção</string>
+    <string name="report_pdf_client">Cliente</string>
+    <string name="report_pdf_pool">Piscina</string>
+    <string name="report_pdf_footer">Gerado na App Cliente Guimágua em %1$s · Página %2$d</string>
 
     <!-- Perfil & Definições -->
     <string name="profile_kicker">CONTA</string>

@@ -8,6 +8,7 @@ object FirestoreCollections {
     const val POOL_TELEMETRY = "pool_telemetry"
     const val APPOINTMENTS = "appointments"
     const val TICKETS = "tickets"
+    const val POOL_READINGS = "pool_readings"
     const val SETTINGS = "settings"
 
     /** Documento único dentro de `settings` (D-11). */
