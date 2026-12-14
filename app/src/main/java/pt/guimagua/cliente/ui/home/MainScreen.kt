@@ -37,13 +37,15 @@ import pt.guimagua.cliente.ui.pools.PoolsRoute
 import pt.guimagua.cliente.ui.pools.PoolsViewModel
 import pt.guimagua.cliente.ui.profile.ProfileRoute
 import pt.guimagua.cliente.ui.profile.ProfileViewModel
+import pt.guimagua.cliente.ui.reports.ReportsRoute
+import pt.guimagua.cliente.ui.reports.ReportsViewModel
 import pt.guimagua.cliente.ui.requests.RequestsRoute
 import pt.guimagua.cliente.ui.requests.RequestsViewModel
 import java.time.Instant
 
 /**
  * Ecrã principal da App Cliente: cabeçalho, barra inferior e os 4 separadores (estrutura do PR #9 da
- * App Cliente, segundo o protótipo). Serviços tem os pedidos (RF-CLI02); Piscinas (RF-CLI03) chega no próximo PR.
+ * App Cliente, segundo o protótipo). Serviços tem os pedidos (RF-CLI02) e Piscinas o arquivo de relatórios (RF-CLI03).
  */
 @Composable
 fun MainRoute(
@@ -51,10 +53,12 @@ fun MainRoute(
     poolsViewModel: PoolsViewModel = hiltViewModel(),
     profileViewModel: ProfileViewModel = hiltViewModel(),
     requestsViewModel: RequestsViewModel = hiltViewModel(),
+    reportsViewModel: ReportsViewModel = hiltViewModel(),
 ) {
     val poolsState by poolsViewModel.uiState.collectAsStateWithLifecycle()
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
     val requestsState by requestsViewModel.uiState.collectAsStateWithLifecycle()
+    val reportsState by reportsViewModel.uiState.collectAsStateWithLifecycle()
     var selectedTab by rememberSaveable { mutableStateOf(HomeTab.HOME) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -70,6 +74,12 @@ fun MainRoute(
         requestsState.destination?.let { destination ->
             onNavigate(destination)
             requestsViewModel.onNavigationHandled()
+        }
+    }
+    LaunchedEffect(reportsState.destination) {
+        reportsState.destination?.let { destination ->
+            onNavigate(destination)
+            reportsViewModel.onNavigationHandled()
         }
     }
     LaunchedEffect(profileState.destination) {
@@ -122,9 +132,9 @@ fun MainRoute(
                 onSent = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
                 modifier = contentModifier,
             )
-            HomeTab.POOLS -> TabPlaceholder(
-                title = stringResource(R.string.tab_pools),
-                message = stringResource(R.string.pools_placeholder),
+            HomeTab.POOLS -> ReportsRoute(
+                viewModel = reportsViewModel,
+                onMessage = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
                 modifier = contentModifier,
             )
             HomeTab.PROFILE -> ProfileRoute(
@@ -137,29 +147,5 @@ fun MainRoute(
                 modifier = contentModifier,
             )
         }
-    }
-}
-
-@Composable
-private fun TabPlaceholder(title: String, message: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.primary,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
     }
 }
