@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Só a pasta temporária das fotografias dos pedidos fica acessível à app de câmara. -->
+<paths>
+    <cache-path name="request_photos" path="request_photos/" />
+</paths>

@@ -7,6 +7,8 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.firestore
 import com.google.firebase.firestore.firestoreSettings
 import com.google.firebase.firestore.persistentCacheSettings
+import com.google.firebase.storage.FirebaseStorage
+import com.google.firebase.storage.storage
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -24,6 +26,14 @@ object FirebaseModule {
 
     @Provides
     @Singleton
+    fun provideFirebaseStorage(): FirebaseStorage = Firebase.storage.apply {
+        // Sem rede, o envio de uma fotografia desiste ao fim de 1 minuto (por omissão são 10) e o cliente
+        // pode tentar de novo.
+        maxUploadRetryTimeMillis = UPLOAD_RETRY_MS
+    }
+
+    @Provides
+    @Singleton
     fun provideFirestore(): FirebaseFirestore = Firebase.firestore.apply {
         // Cache persistente: o cliente vê os últimos valores mesmo sem rede.
         // As definições têm de ser aplicadas antes de qualquer leitura ou escrita, por isso ficam aqui.
@@ -31,4 +41,6 @@ object FirebaseModule {
             setLocalCacheSettings(persistentCacheSettings {})
         }
     }
+
+    private const val UPLOAD_RETRY_MS = 60_000L
 }

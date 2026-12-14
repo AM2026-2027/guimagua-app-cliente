@@ -31,25 +31,30 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import pt.guimagua.cliente.R
 import pt.guimagua.cliente.domain.auth.ClientRules
+import pt.guimagua.cliente.domain.requests.RequestType
 import pt.guimagua.cliente.ui.auth.SessionDestination
 import pt.guimagua.cliente.ui.pools.PoolsRoute
 import pt.guimagua.cliente.ui.pools.PoolsViewModel
 import pt.guimagua.cliente.ui.profile.ProfileRoute
 import pt.guimagua.cliente.ui.profile.ProfileViewModel
+import pt.guimagua.cliente.ui.requests.RequestsRoute
+import pt.guimagua.cliente.ui.requests.RequestsViewModel
 import java.time.Instant
 
 /**
  * Ecrã principal da App Cliente: cabeçalho, barra inferior e os 4 separadores (estrutura do PR #9 da
- * App Cliente, segundo o protótipo). Serviços (RF-CLI02) e Piscinas (RF-CLI03) chegam nos próximos PRs.
+ * App Cliente, segundo o protótipo). Serviços tem os pedidos (RF-CLI02); Piscinas (RF-CLI03) chega no próximo PR.
  */
 @Composable
 fun MainRoute(
     onNavigate: (SessionDestination) -> Unit,
     poolsViewModel: PoolsViewModel = hiltViewModel(),
     profileViewModel: ProfileViewModel = hiltViewModel(),
+    requestsViewModel: RequestsViewModel = hiltViewModel(),
 ) {
     val poolsState by poolsViewModel.uiState.collectAsStateWithLifecycle()
     val profileState by profileViewModel.uiState.collectAsStateWithLifecycle()
+    val requestsState by requestsViewModel.uiState.collectAsStateWithLifecycle()
     var selectedTab by rememberSaveable { mutableStateOf(HomeTab.HOME) }
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -59,6 +64,12 @@ fun MainRoute(
         poolsState.destination?.let { destination ->
             onNavigate(destination)
             poolsViewModel.onNavigationHandled()
+        }
+    }
+    LaunchedEffect(requestsState.destination) {
+        requestsState.destination?.let { destination ->
+            onNavigate(destination)
+            requestsViewModel.onNavigationHandled()
         }
     }
     LaunchedEffect(profileState.destination) {
@@ -98,10 +109,17 @@ fun MainRoute(
     ) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
         when (selectedTab) {
-            HomeTab.HOME -> PoolsRoute(viewModel = poolsViewModel, modifier = contentModifier)
-            HomeTab.SERVICES -> TabPlaceholder(
-                title = stringResource(R.string.tab_services),
-                message = stringResource(R.string.services_placeholder),
+            HomeTab.HOME -> PoolsRoute(
+                viewModel = poolsViewModel,
+                onRequestAssistance = { poolId ->
+                    requestsViewModel.onNewRequest(RequestType.BREAKDOWN, poolId)
+                    selectedTab = HomeTab.SERVICES
+                },
+                modifier = contentModifier,
+            )
+            HomeTab.SERVICES -> RequestsRoute(
+                viewModel = requestsViewModel,
+                onSent = { message -> scope.launch { snackbarHostState.showSnackbar(message) } },
                 modifier = contentModifier,
             )
             HomeTab.POOLS -> TabPlaceholder(

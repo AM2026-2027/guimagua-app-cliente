@@ -7,9 +7,10 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 import com.google.firebase.firestore.FirebaseFirestoreException
+import com.google.firebase.storage.StorageException
+import kotlin.coroutines.cancellation.CancellationException
 import pt.guimagua.cliente.domain.auth.AuthError
 import pt.guimagua.cliente.domain.auth.AuthException
-import kotlin.coroutines.cancellation.CancellationException
 
 /** Converte as exceções do Firebase em erros do domínio, para a UI não depender do Firebase. */
 internal object AuthErrorMapper {
@@ -33,6 +34,11 @@ internal object AuthErrorMapper {
             FirebaseFirestoreException.Code.PERMISSION_DENIED -> AuthError.PERMISSION_DENIED
             FirebaseFirestoreException.Code.UNAVAILABLE -> AuthError.NETWORK
             else -> AuthError.UNKNOWN
+        }
+        is StorageException -> when (error.errorCode) {
+            StorageException.ERROR_NOT_AUTHORIZED, StorageException.ERROR_NOT_AUTHENTICATED -> AuthError.PERMISSION_DENIED
+            StorageException.ERROR_RETRY_LIMIT_EXCEEDED -> AuthError.NETWORK
+            else -> if (error.isRecoverableException) AuthError.NETWORK else AuthError.UNKNOWN
         }
         else -> AuthError.UNKNOWN
     }
