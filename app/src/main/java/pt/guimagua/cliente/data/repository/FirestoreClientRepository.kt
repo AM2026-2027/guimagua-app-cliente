@@ -7,6 +7,7 @@ import pt.guimagua.cliente.data.auth.runCatchingFirebase
 import pt.guimagua.cliente.data.firestore.ClientDto
 import pt.guimagua.cliente.data.firestore.FirestoreCollections
 import pt.guimagua.cliente.domain.auth.NewClient
+import pt.guimagua.cliente.domain.auth.ProfileUpdate
 import pt.guimagua.cliente.domain.model.Client
 import pt.guimagua.cliente.domain.repository.ClientRepository
 import javax.inject.Inject
@@ -36,6 +37,26 @@ class FirestoreClientRepository @Inject constructor(
         clients.document(clientId)
             .update(mapOf(USER_ID to userId, UPDATED_AT to FieldValue.serverTimestamp()))
             .await()
+        Unit
+    }
+
+    /**
+     * Só os campos que as regras deixam o cliente alterar na própria ficha (dados pessoais e de faturação,
+     * `name_lower` e `updated_at`). 1 escrita.
+     */
+    override suspend fun updateProfile(clientId: String, update: ProfileUpdate): Result<Unit> = runCatchingFirebase {
+        clients.document(clientId).update(
+            mapOf(
+                "name" to update.name,
+                "name_lower" to update.nameLower,
+                "phone" to update.phone,
+                "address" to update.address,
+                "postal_code" to update.postalCode,
+                "city" to update.city,
+                "nif" to update.nif,
+                UPDATED_AT to FieldValue.serverTimestamp(),
+            ),
+        ).await()
         Unit
     }
 

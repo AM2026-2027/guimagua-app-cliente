@@ -65,11 +65,6 @@ class PoolsViewModel @Inject constructor(
 
     fun onRetry() = load()
 
-    fun onSignOut() {
-        authRepository.signOut()
-        _uiState.update { it.copy(destination = SessionDestination.Login()) }
-    }
-
     fun onNavigationHandled() {
         _uiState.update { it.copy(destination = null) }
     }
@@ -87,6 +82,7 @@ class PoolsViewModel @Inject constructor(
                         it.copy(
                             isLoading = false,
                             clientFirstName = overview.clientName.trim().substringBefore(' ').ifBlank { null },
+                            clientName = overview.clientName.trim(),
                             pools = overview.pools,
                             selectedPoolId = selected,
                             thresholds = overview.thresholds,

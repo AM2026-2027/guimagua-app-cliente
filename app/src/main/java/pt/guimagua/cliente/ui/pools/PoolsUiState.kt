@@ -15,6 +15,8 @@ data class PoolsUiState(
     /** Erro ao ler a ficha ou as piscinas; o ecrã mostra "Tentar de novo". */
     val failure: AccessFailure? = null,
     val clientFirstName: String? = null,
+    /** Nome completo, para as iniciais do avatar no cabeçalho. */
+    val clientName: String = "",
     val pools: List<Pool> = emptyList(),
     val selectedPoolId: String? = null,
     val thresholds: AlertThresholds = AlertThresholds.DEFAULT,
@@ -31,6 +33,9 @@ data class PoolsUiState(
 
     /** Estado derivado: calculado a partir da telemetria e do relógio, nunca guardado. */
     fun waterState(now: Instant): WaterState? = telemetry?.let { WaterRules.evaluate(it, thresholds, now) }
+
+    /** O sino do cabeçalho fica marcado quando a piscina escolhida tem valores fora dos limiares. */
+    fun hasWaterAlerts(now: Instant): Boolean = waterState(now)?.alerts?.isNotEmpty() == true
 
     fun nextVisit(now: Instant): Visit? {
         val poolId = selectedPoolId ?: return null

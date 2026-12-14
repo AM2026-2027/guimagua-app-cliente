@@ -13,7 +13,7 @@ import pt.guimagua.cliente.ui.auth.RegisterRoute
 import pt.guimagua.cliente.ui.auth.SessionDestination
 import pt.guimagua.cliente.ui.auth.StartRoute
 import pt.guimagua.cliente.ui.auth.VerifyEmailRoute
-import pt.guimagua.cliente.ui.pools.PoolsRoute
+import pt.guimagua.cliente.ui.home.MainRoute
 
 /**
  * Grafo de navegação: arranque → entrar ou criar conta → confirmar email → os seus dados → a minha piscina.
@@ -52,7 +52,7 @@ fun GuimaguaNavHost(navController: NavHostController = rememberNavController()) 
             CompleteProfileRoute(onNavigate = navigate)
         }
         composable(Routes.HOME) {
-            PoolsRoute(onNavigate = navigate)
+            MainRoute(onNavigate = navigate)
         }
     }
 }
