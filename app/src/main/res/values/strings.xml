@@ -1,4 +1,85 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Guimágua</string>
+
+    <!-- Comuns -->
+    <string name="password_show">Mostrar palavra-passe</string>
+    <string name="password_hide">Esconder palavra-passe</string>
+    <string name="sign_out">Terminar sessão</string>
+    <string name="start_loading">A abrir a sua conta…</string>
+
+    <!-- Entrar -->
+    <string name="login_subtitle">A sua piscina, sempre à mão.</string>
+    <string name="field_email">Email</string>
+    <string name="field_password">Palavra-passe</string>
+    <string name="login_submit">Entrar</string>
+    <string name="login_forgot_password">Esqueceu-se da palavra-passe?</string>
+    <string name="login_reset_sent">Se existir uma conta com este email, enviámos um link para escolher uma palavra-passe nova. Veja também a pasta de spam.</string>
+    <string name="login_no_account">Ainda não tem conta?</string>
+    <string name="login_create_account">Criar conta</string>
+
+    <!-- Criar conta -->
+    <string name="register_title">Criar conta</string>
+    <string name="register_subtitle">Se já é cliente da Guimágua, use o email que nos deu: a sua ficha fica ligada à conta.</string>
+    <string name="field_name">Nome</string>
+    <string name="field_phone">Telefone</string>
+    <string name="field_phone_hint">Ex.: 912 345 678</string>
+    <string name="field_password_new">Palavra-passe</string>
+    <string name="field_password_confirmation">Confirmar palavra-passe</string>
+    <string name="register_password_rules">Mínimo de 8 caracteres, com pelo menos uma letra e um número.</string>
+    <string name="register_submit">Criar conta</string>
+    <string name="register_have_account">Já tenho conta</string>
+
+    <!-- Confirmar email -->
+    <string name="verify_title">Confirme o seu email</string>
+    <string name="verify_body">Enviámos um link para %1$s. Abra o email, carregue no link e volte à app.</string>
+    <string name="verify_body_no_email">Enviámos um link para o seu email. Abra o email, carregue no link e volte à app.</string>
+    <string name="verify_spam">Não encontra o email? Veja a pasta de spam ou peça um novo.</string>
+    <string name="verify_check">Já confirmei</string>
+    <string name="verify_resend">Reenviar email</string>
+    <string name="verify_not_yet">O email ainda não foi confirmado. Carregue no link do email e tente de novo.</string>
+    <string name="verify_resent">Enviámos um email novo.</string>
+
+    <!-- Os seus dados -->
+    <string name="profile_title">Os seus dados</string>
+    <string name="profile_subtitle">Falta só a morada para a Guimágua o poder visitar e faturar.</string>
+    <string name="field_address">Morada</string>
+    <string name="field_postal_code">Código postal (opcional)</string>
+    <!-- O código postal português usa hífen (0000-000), não travessão. -->
+    <string name="field_postal_code_hint" tools:ignore="TypographyDashes">Formato 0000-000</string>
+    <string name="field_city">Localidade (opcional)</string>
+    <string name="field_nif">NIF (opcional)</string>
+    <string name="profile_submit">Guardar e continuar</string>
+
+    <!-- Início -->
+    <string name="home_greeting">Olá, %1$s</string>
+    <string name="home_greeting_no_name">Olá</string>
     <string name="home_placeholder">Em breve: as suas piscinas e os valores da água em tempo real.</string>
+
+    <!-- Erros dos campos -->
+    <string name="error_required">Campo obrigatório.</string>
+    <string name="error_name_length">O nome deve ter entre 3 e 100 caracteres.</string>
+    <string name="error_email_invalid">Indique um email válido (ex.: nome@exemplo.pt).</string>
+    <string name="error_phone_invalid">Telefone inválido: 9 dígitos de móvel (91/92/93/96) ou fixo (2…), com +351 opcional.</string>
+    <string name="error_postal_code_invalid" tools:ignore="TypographyDashes">Formato 0000-000.</string>
+    <string name="error_nif_invalid">O NIF tem exatamente 9 dígitos.</string>
+    <string name="error_password_too_short">A palavra-passe tem de ter pelo menos 8 caracteres.</string>
+    <string name="error_password_missing_letter">A palavra-passe tem de ter pelo menos uma letra.</string>
+    <string name="error_password_missing_digit">A palavra-passe tem de ter pelo menos um número.</string>
+    <string name="error_password_mismatch">As palavras-passe não coincidem.</string>
+    <string name="error_password_required">Indique a palavra-passe.</string>
+
+    <!-- Motivos de recusa ou erro -->
+    <string name="failure_invalid_credentials">Email ou palavra-passe incorretos.</string>
+    <string name="failure_email_in_use">Já existe uma conta com este email. Entre com ela ou recupere a palavra-passe.</string>
+    <string name="failure_invalid_email">Este email não é válido.</string>
+    <string name="failure_account_disabled">Esta conta foi desativada. Contacte a Guimágua.</string>
+    <string name="failure_network">Sem ligação à internet. Verifique a rede e tente de novo.</string>
+    <string name="failure_too_many_attempts">Demasiadas tentativas. Aguarde uns minutos e tente de novo.</string>
+    <string name="failure_weak_password">A palavra-passe não cumpre as regras de segurança. Escolha outra.</string>
+    <string name="failure_permission_denied">Sem permissão para aceder aos dados da conta. Contacte a Guimágua.</string>
+    <string name="failure_profile_not_found">Não encontrámos o perfil desta conta. Contacte a Guimágua.</string>
+    <string name="failure_not_a_client">Esta conta não é de cliente. A equipa da Guimágua usa a App Guimágua ou o backoffice.</string>
+    <string name="failure_inactive">Esta conta está inativa. Contacte a Guimágua.</string>
+    <string name="failure_email_linked_elsewhere">Este email já está associado a outra conta. Contacte a Guimágua.</string>
+    <string name="failure_unknown">Ocorreu um erro inesperado. Tente de novo.</string>
 </resources>
