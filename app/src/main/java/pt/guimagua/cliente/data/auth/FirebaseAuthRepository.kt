@@ -26,6 +26,9 @@ class FirebaseAuthRepository @Inject constructor(
     override val isSignedIn: Boolean
         get() = auth.currentUser != null
 
+    override val currentUserId: String?
+        get() = auth.currentUser?.uid
+
     override val currentEmail: String?
         get() = auth.currentUser?.email
 
